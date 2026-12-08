@@ -1,72 +1,36 @@
-# Blog Website (React + Tailwind + GSAP)
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-This project is a responsive blog website built using **React**, **Tailwind CSS**, and **GSAP**.  
+## Getting Started
 
----
+First, run the development server:
 
-##  Features Implemented
-
-- Responsive **Hero section** with background image
-- Animated intro text using **GSAP**
-- Blog listing on the home page
-- Individual blog post pages using **React Router**
-- Meaningful blog content (exercise, walking, science, prose)
-- Comment section on each blog post
-- Hover-based dropdown menus in the navbar
-- Mobile-friendly navigation
-- Clean and simple folder structure
-- Scroll-based animations for sections
-
----
-
-##  Technologies Used
-
-- React (Functional Components & Hooks)
-- React Router DOM
-- Tailwind CSS
-- GSAP (GreenSock Animation Platform)
-- JavaScript (ES6+)
-
-
----
-
-##  Installation & Setup
-
-Follow these steps to run the project locally:
-
-### 1. Clone the repository
-2. Navigate to the project folder
-
-3. Install dependencies
-npm install
-
-4. Start the development server
+```bash
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## What I Learned
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Building reusable components in React
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-Managing routing using React Router
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Creating responsive layouts with Tailwind CSS
+## Learn More
 
-Implementing scroll-based and text animations using GSAP
+To learn more about Next.js, take a look at the following resources:
 
-Debugging asset paths and layout issues
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-Structuring a real-world frontend project
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Future Enhancements
+## Deploy on Vercel
 
-Backend integration (API / Firebase)
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Authentication system
-
-Search and filter functionality
-
-Blog editor using Markdown or MDX
-
-
-## Author
-H Nilsankar Singha
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

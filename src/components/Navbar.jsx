@@ -1,82 +1,91 @@
-import { Link } from "react-router-dom";
-import SubNavbar from "./SubNavbar";
-import NavMobileView from "./NavMobileView";
-import { FiMenu, FiX } from "react-icons/fi";
-import { useState } from "react";
+"use client";
+
+import { useState, useCallback } from "react";
+import Link from "next/link";
+import { FlaskConical, Menu } from "lucide-react";
+import Image from "next/image";
+import NavigationDrawer from "./NavigationDrawer";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const closeDrawer = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 bg-gray-900 border-b border-gray-800">
-      <nav className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-        
-        {/* Logo */}
-        <Link to="/" className="text-2xl font-bold text-white">
-          MyBlog
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 bg-base-100 border-b border-base-300">
 
-        {/* Desktop navigation */}
-        <ul className="hidden md:flex gap-6 text-gray-300 font-medium items-center">
-          
-          {/* Home */}
-          <li>
-            <Link to="/" className="hover:text-white">
-              Home
-            </Link>
-          </li>
+        <nav className="navbar max-w-7xl mx-auto px-4 py-3">
 
-          {/* Categories (mega menu) */}
-          <li className="relative group">
-            <span className="cursor-pointer hover:text-white">
-              Categories
-            </span>
+          {/* Brand */}
+          <div className="flex-1">
+            <Link href="/" className="flex items-center gap-3">
 
-            <div className="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block">
-              <SubNavbar />
-            </div>
-          </li>
+              <Image
+                    src="/images/logo-main.png"
+                    alt="Nilsankar's Lab Logo"
+                    width={60}
+                    height={60}
+                    className="w-12 h-12 object-contain"
+                    preload
+                    />
 
-          {/* Contact Us (Coming Soon hover) */}
-          <li className="relative group">
-            <span className="cursor-pointer hover:text-white">
-              Contact Us
-            </span>
+              <div>
+                <h1 className="text-lg font-bold">
+                  Nilsankar&apos;s Lab
+                </h1>
 
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 hidden group-hover:block">
-              <div className="bg-gray-900 text-gray-200 border border-gray-700 rounded-lg shadow-xl px-6 py-4 w-56 text-center">
-                <p className="text-sm text-gray-400">🚧 Coming Soon</p>
-                <p className="mt-2 text-sm">
-                  Contact section is under development.
+                <p className="text-xs opacity-70">
+                  Explore. Experiment. Discover.
                 </p>
               </div>
-            </div>
-          </li>
 
-        </ul>
+            </Link>
+          </div>
 
-        {/* Desktop search */}
-        <div className="hidden md:flex items-center bg-gray-800 rounded-full px-4 py-2 w-72">
-          <input
-            type="text"
-            id="search"
-            placeholder="Search blogs..."
-            className="w-full bg-transparent outline-none text-sm text-gray-200 placeholder-gray-400"
-          />
-        </div>
+          {/* Navbar controls */}
+          <div className="flex items-center gap-1">
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-white text-2xl z-50"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <FiX /> : <FiMenu />}
-        </button>
-      </nav>
+       
 
-      {/* Mobile Side Menu */}
-      <NavMobileView isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </header>
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              className="btn btn-ghost btn-circle"
+              aria-label="Open navigation"
+              aria-expanded={isOpen}
+              aria-controls={isOpen ? "navigation-drawer" : undefined}
+            >
+              
+
+          <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7H21" />
+              <path d="M3 15H14" />
+            </svg>
+
+            </button>
+
+          </div>
+
+        </nav>
+      </header>
+
+      <NavigationDrawer
+        isOpen={isOpen}
+        onClose={closeDrawer}
+      />
+    </>
   );
 };
 
